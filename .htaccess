@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Prevent access to sensitive files
+RewriteRule ^\.alias$ - [F,L]
+RewriteRule ^\.htaccess$ - [F,L]
+
+# If the request is for a real file or directory in the domain folder, skip rewriting
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route everything through index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
+
